@@ -33,7 +33,7 @@ dialog::backdrop{background:#17140dcc}
 #areas{padding-top:5px}#areas button{background:#eee7d8;color:#27463a}
 [hidden]{display:none!important}
 @media(max-width:520px){dialog{padding:6px}.bar button,.bar select,footer button{font-size:12px;padding:11px 5px}#near{bottom:calc(69px + env(safe-area-inset-bottom))}}
-</style>
+#note:not(:empty){pointer-events:auto;cursor:pointer;white-space:nowrap}body{background-size:cover;background-position:center}</style>
 <div id="view"></div><header><span id="title">我们的家</span></header>
 <div id="note" role="status"></div>
 <section id="menu" hidden><select id="floor" aria-label="楼层"></select><div id="rooms"></div></section>
@@ -41,4 +41,4 @@ dialog::backdrop{background:#17140dcc}
 <div id="atlas"><div id="paper"><img id="mapimg" alt="点击房间进入实景"></div></div><div id="areas"></div>
 <video id="movie" controls playsinline preload="none" src="preview.mp4" hidden></video><select id="chapter" aria-label="视频章节" hidden></select></dialog>
 <div id="near"></div><footer><button id="mapbtn">户型</button><button id="film">视频</button><button id="nav">楼层</button><button id="light">8K</button><button id="next">下一站</button><button id="auto">自动</button><button id="gyro">感应</button><button id="full">全屏</button></footer>
-<script src="vendor/pannellum.js"></script><script src="scenes.js"></script><script src="tour.js"></script><script src="guide.js"></script></html>
+<script src="vendor/pannellum.js?v=mobile2"></script><script src="scenes.js"></script><script src="tour.js?v=mobile2"></script><script src="guide.js"></script></html>
