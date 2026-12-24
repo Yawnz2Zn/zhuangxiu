@@ -61,14 +61,21 @@ function plan(){
 function panel(video){
  stop();$('menu').hidden=true;
  for(const id of ['atlas','areas','zoom','level','layout','top'])$(id).hidden=video;
- for(const id of ['movie','chapter','vname'])$(id).hidden=!video;
+ for(const id of ['movie','chapter','vname','resolution'])$(id).hidden=!video;
  if(!video)overhead=false;
  $('panel').showModal();
  if(video){$('movie').play().catch(()=>{})}
  else{$('level').value=[0,1,2,3,5,4][tour.floors.indexOf(scene.floor)];plan()}
 }
 $('mapbtn').onclick=()=>panel(false);$('film').onclick=()=>panel(true);
-$('panel').onclose=()=>$('movie').pause();$('exit').onclick=()=>$('panel').close();
+$('panel').onclose=()=>{$('movie').pause();warm()};
+$('watch').onclick=()=>{enter();panel(true)};
+$('resolution').onclick=()=>{
+ const m=$('movie'),t=m.currentTime,hd=m.src.endsWith('mobile.mp4');
+ m.src=hd?'tour-open.mp4':'mobile.mp4';
+ $('resolution').textContent=hd?'切轻量版':'切1080p';
+ m.currentTime=t;m.play().catch(()=>{})
+};$('exit').onclick=()=>$('panel').close();
 $('level').onchange=plan;$('layout').onclick=()=>{overhead=false;plan()};$('top').onclick=()=>{overhead=true;plan()};
 $('zoom').onclick=()=>{zoomed=!zoomed;$('zoom').textContent=zoomed?'复原':'放大';fitPlan()};
 chapters.forEach(([name,night,t])=>$('chapter').add(new Option(name+(night?' · 夜 ':' · 昼 ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'),t)));
