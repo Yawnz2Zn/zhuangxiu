@@ -1,11 +1,44 @@
 const $=id=>document.getElementById(id), scenes=tour.scenes;
-let v,scene,ready=false,play=false,timer,epoch=0,quality=matchMedia('(any-pointer:coarse),(max-width:1024px)').matches && location.protocol!=='file:' ? 0 : 2,script;
+let v,scene,ready=false,play=false,timer,epoch=0,quality=location.protocol==='file:'?2:0,script;
 let deadline,request,objectURL;
 function release(){
  clearTimeout(deadline);request?.abort();request=null;
  if(objectURL)URL.revokeObjectURL(objectURL);
  objectURL=null;
 }
+const cache4=window.caches && location.protocol!=='file:' ? caches.open('home45-4k-day40-v1').catch(()=>null) : null;
+const warmed=new Set(),tries=new Map();
+let warming=false;
+async function picture(url,signal,background=false){
+ const cache=url.endsWith('m.jpg')?await cache4:null;
+ const hit=await cache?.match(url).catch(()=>null);
+ if(hit)return hit;
+ const r=await fetch(url,{signal,priority:background?'low':'high'});
+ if(!r.ok||!r.headers.get('content-type')?.startsWith('image/'))throw Error(r.status);
+ if(cache){
+  const save=cache.put(url,r.clone()).catch(()=>{});
+  if(background)await save;
+ }
+ return r;
+}
+async function warm(){
+ if(warming||location.protocol==='file:')return;
+ warming=true;
+ try{
+ while(ready&&!document.hidden){
+  const id=[scene.id,...scene.links.map(l=>l.target),...scenes.map(s=>s.id)].find(i=>!warmed.has(i)&&!(tries.get(i)>=2));
+  if(id===undefined)break;
+  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),30000);
+  try{
+   await (await picture('panos/'+id+'m.jpg',c.signal,true)).blob();
+   warmed.add(id);
+  }catch{tries.set(id,(tries.get(id)||0)+1)}
+  finally{clearTimeout(timeout)}
+  await new Promise(resolve=>setTimeout(resolve,150));
+ }
+ }finally{warming=false}
+}
+document.addEventListener('visibilitychange',warm);
 function stop(){
  clearTimeout(timer);play=false;$('auto').textContent='自动';
  if(v&&ready)v.stopAutoRotate();
@@ -50,7 +83,7 @@ function show(id,keep=false){
  },clickHandlerFunc(){stop();show(l.target)}}));
  try{
  v=pannellum.viewer('view',{type:'equirectangular',panorama:src,autoLoad:true,showControls:false,hotSpots,...pose});
- v.on('load',()=>{if(token!==epoch)return;release();ready=true;$('note').textContent='';spin()});
+ v.on('load',()=>{if(token!==epoch)return;release();ready=true;$('note').textContent='';spin();warm()});
  v.on('error',failed)
  }catch(e){console.error(e);failed()}
  }
@@ -60,7 +93,7 @@ function show(id,keep=false){
  script=document.createElement('script');script.src='../local40/'+key+'.js';script.onerror=failed;document.head.append(script)
  }else{
  request=new AbortController();
- fetch('panos/'+key+'.jpg',{signal:request.signal})
+ picture('panos/'+key+'.jpg',request.signal)
  .then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})
  .then(blob=>{if(token===epoch)mount(objectURL=URL.createObjectURL(blob))})
  .catch(failed)
