@@ -7,17 +7,40 @@ function release(){
  objectURL=null;
 }
 const cache4=window.caches && location.protocol!=='file:' ? caches.open('home45-4k-day40-v1').catch(()=>null) : null;
-const warmed=new Set(),tries=new Map();
-let warming=false;
+const pano=(i,q)=>'panos/'+i+q+'.jpg';
+const plans=[...Array.from({length:6},(_,i)=>'plans/'+i+'.png'),...Array.from({length:5},(_,i)=>'plans/V45-plan'+(i+1)+'.svg')];
+const files=['s','m',''].flatMap(q=>scenes.map(s=>pano(s.id,q))).concat(plans,'preview.mp4');
+const saved=new Set(),tries=new Map();
+let warming=false,job,blocked=false,offlineReady=false;
+function report(){
+ const n=q=>scenes.filter(s=>saved.has(pano(s.id,q))).length;
+ $('saved').textContent=blocked?'浏览器无法保存缓存，可继续在线浏览':
+  '已存入本机 · 流畅 '+n('s')+'/44 · 4K '+n('m')+'/44 · 全部 '+saved.size+'/'+files.length+
+  (saved.size===files.length?(offlineReady?' · 可离线浏览':' · 素材已存好'):!navigator.onLine?' · 等待联网':warming?' · 下载中':' · 待续传');
+}
+const catalog=(async()=>{
+ const store=await cache4;
+ if(!store){blocked=true;report();return}
+ const paths=new Set((await store.keys()).map(r=>r.url));
+ for(const path of files)if(paths.has(new URL(path,location.href).href))saved.add(path);
+ report();
+})().catch(()=>{blocked=true;report()});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+  offlineReady=true;report();
+ }).catch(()=>{});
+}
 async function picture(url,signal,background=false){
- const cache=url.endsWith('m.jpg')?await cache4:null;
- const hit=await cache?.match(url).catch(()=>null);
+ const store=await cache4;
+ const hit=await store?.match(url).catch(()=>null);
  if(hit)return hit;
+ saved.delete(url);
  const r=await fetch(url,{signal,priority:background?'low':'high'});
- if(!r.ok||!r.headers.get('content-type')?.startsWith('image/'))throw Error(r.status);
- if(cache){
-  const save=cache.put(url,r.clone()).catch(()=>{});
-  if(background)await save;
+ if(r.status!==200||!r.headers.get('content-type')?.startsWith(url.endsWith('.mp4')?'video/':'image/'))throw Error(r.status);
+ if(store&&!blocked){
+  const write=store.put(url,background?r:r.clone()).then(()=>{saved.add(url);report()})
+   .catch(err=>{if(signal.aborted)return;if(err.name==='QuotaExceededError')blocked=true;report();if(background)throw err});
+  if(background)await write;
  }
  return r;
 }
@@ -25,19 +48,22 @@ async function warm(){
  if(warming||location.protocol==='file:')return;
  warming=true;
  try{
- while(ready&&!document.hidden){
-  const id=[scene.id,...scene.links.map(l=>l.target),...scenes.map(s=>s.id)].find(i=>i>=0&&!warmed.has(i)&&!(tries.get(i)>=2));
-  if(id===undefined)break;
-  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),30000);
-  try{
-   await (await picture('panos/'+id+'m.jpg',c.signal,true)).blob();
-   warmed.add(id);
-  }catch{tries.set(id,(tries.get(id)||0)+1)}
-  finally{clearTimeout(timeout)}
-  await new Promise(resolve=>setTimeout(resolve,150));
+ await catalog;
+ while(ready&&!document.hidden&&!blocked&&navigator.onLine){
+  const ids=[scene.id,...scene.links.map(l=>l.target).filter(i=>i>=0)];
+  const order=['s','m'].flatMap(q=>ids.map(i=>pano(i,q))).concat(files);
+  const url=order.find(u=>!saved.has(u)&&!(tries.get(u)>=2));
+  if(!url)break;
+  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),url.endsWith('.mp4')?600000:60000);
+  job={url,c};report();
+  try{await picture(url,c.signal,true)}
+  catch{if(!job.interrupted)tries.set(url,(tries.get(url)||0)+1)}
+  finally{clearTimeout(timeout);job=null}
+  await new Promise(resolve=>setTimeout(resolve,140));
  }
- }finally{warming=false}
+ }finally{warming=false;report()}
 }
+window.addEventListener('online',()=>{tries.clear();warm()});
 document.addEventListener('visibilitychange',warm);
 function stop(){
  clearTimeout(timer);play=false;$('auto').textContent='自动';
@@ -78,12 +104,8 @@ function show(id,keep=false){
  }
  function mount(src){
  if(token!==epoch)return;
- const hotSpots=s.links.filter(l=>!l.hidden).map(l=>({yaw:l.yaw,pitch:l.pitch,cssClass:'pin',createTooltipFunc(el){
- el.textContent='↗ '+l.label;el.tabIndex=0;el.setAttribute('role','button');
- el.onkeydown=e=>{if(e.key==='Enter')el.click()};
- },clickHandlerFunc(){navigate(l.target)}}));
  try{
- v=pannellum.viewer('view',{type:'equirectangular',panorama:src,autoLoad:true,showControls:false,hotSpots,...pose});
+ v=pannellum.viewer('view',{type:'equirectangular',panorama:src,autoLoad:true,showControls:false,...pose});
  v.on('load',()=>{if(token!==epoch)return;release();ready=true;$('note').textContent='';spin();warm()});
  v.on('error',failed)
  }catch(e){console.error(e);failed()}
@@ -93,6 +115,7 @@ function show(id,keep=false){
  window.localPano=(k,url)=>{if(k===key)mount(url)};
  script=document.createElement('script');script.src='../local40/'+key+'.js';script.onerror=failed;document.head.append(script)
  }else{
+ if(job&&!saved.has('panos/'+key+'.jpg')&&!job.url.endsWith('.mp4')){job.interrupted=true;job.c.abort()}
  request=new AbortController();
  picture('panos/'+key+'.jpg',request.signal)
  .then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})
@@ -102,7 +125,7 @@ function show(id,keep=false){
 }
 tour.floors.forEach(f=>$('floor').add(new Option(f,f)));
 $('floor').onchange=rooms;
-$('nav').onclick=()=>{stop();rooms();$('menu').hidden=!$('menu').hidden};
+$('nav').onclick=()=>{stop();tries.clear();warm();report();rooms();$('menu').hidden=!$('menu').hidden};
 $('next').onclick=()=>{stop();advance()};
 $('light').onclick=()=>{stop();quality=location.protocol==='file:'?(quality===2?1:2):(quality+1)%3;show(scene.id,true)};
 $('auto').onclick=()=>{if(play)return stop();play=true;$('menu').hidden=true;$('auto').textContent='暂停';spin()};
