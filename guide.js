@@ -1,4 +1,4 @@
-const chapters=[["庭院与院门", 0, 0.0], ["庭院与院门", 1, 12.875], ["入户玄关", 0, 30.458333333333332], ["入户玄关", 1, 44.708333333333336], ["客厅 · 高低柜全景", 0, 53.208333333333336], ["客厅 · 高低柜全景", 1, 66.45833333333333], ["客厅 · 沙发落座", 0, 74.58333333333333], ["客厅 · 沙发落座", 1, 88.95833333333333], ["客厅 · 回望", 0, 101.45833333333333], ["客厅 · 回望", 1, 109.125], ["一楼客卫", 0, 115.70833333333333], ["一楼客卫", 1, 123.95833333333333], ["餐厅", 0, 128.45833333333334], ["餐厅", 1, 136.625], ["厨房折叠门窗", 0, 144.79166666666666], ["厨房折叠门窗", 1, 157.375], ["后院", 0, 164.875], ["后院", 1, 175.75], ["楼梯间", 0, 181.75], ["楼梯间", 1, 189.41666666666666], ["二楼客房", 0, 196.54166666666666], ["二楼客房", 1, 205.70833333333334], ["二楼客卫", 0, 214.20833333333334], ["二楼客卫", 1, 222.16666666666666], ["主卧", 0, 226.66666666666666], ["主卧", 1, 240.33333333333334], ["二楼衣帽间", 0, 252.83333333333334], ["二楼衣帽间", 1, 266.7083333333333], ["二楼主卫", 0, 275.0], ["二楼主卫", 1, 284.0833333333333], ["三楼卧室", 0, 289.25], ["三楼卧室", 1, 302.3333333333333], ["三楼衣帽间", 0, 311.8333333333333], ["三楼衣帽间", 1, 325.7083333333333], ["三楼卫浴", 0, 334.0], ["三楼卫浴", 1, 343.0833333333333], ["阳光房", 0, 348.25], ["阳光房", 1, 361.375], ["钢琴夹层", 0, 370.875], ["钢琴夹层", 1, 379.5416666666667], ["地下茶室", 0, 389.0], ["地下茶室", 1, 396.6666666666667], ["地下休闲区", 0, 403.2916666666667], ["地下休闲区", 1, 410.9583333333333], ["影音室", 0, 418.0833333333333], ["影音室", 1, 430.3333333333333], ["餐厅回望客厅", 0, 439.5833333333333], ["餐厅回望客厅", 1, 449.4583333333333], ["客厅尾声", 0, 456.0416666666667], ["客厅尾声", 1, 461.4166666666667]];
+const chapters=[["院门", 0, 0.0], ["前院", 0, 16.041666666666668], ["前院", 1, 21.333333333333332], ["入户", 0, 27.833333333333332], ["客厅入口", 0, 36.125], ["客厅", 0, 45.208333333333336], ["客厅", 1, 51.291666666666664], ["一楼客卫", 0, 58.583333333333336], ["客厅走道", 0, 68.33333333333333], ["餐厨全景", 0, 76.91666666666667], ["餐厨全景", 1, 82.29166666666667], ["厨房", 0, 88.875], ["后院", 0, 103.58333333333333], ["上楼", 0, 132.58333333333334], ["二楼客房", 0, 144.91666666666666], ["二楼客卫", 0, 151.75], ["二楼走廊", 0, 156.04166666666666], ["二楼主卧", 0, 157.625], ["二楼主卧全景", 0, 166.0], ["二楼主卧全景", 1, 171.29166666666666], ["二楼衣帽间", 0, 181.0], ["二楼卫浴", 0, 194.95833333333334], ["通往三楼", 0, 203.75], ["阳光房", 0, 216.08333333333334], ["阳光房全景", 0, 221.5], ["阳光房全景", 1, 226.5], ["三楼主卧", 0, 242.58333333333334], ["三楼主卧全景", 0, 250.95833333333334], ["三楼主卧全景", 1, 256.25], ["三楼衣帽间", 0, 265.9583333333333], ["三楼卫浴", 0, 279.9166666666667], ["钢琴夹层", 0, 288.7083333333333], ["俯瞰地下室", 0, 297.2916666666667], ["俯瞰地下室", 1, 302.5833333333333], ["地下茶室", 0, 309.0833333333333], ["地下休闲区", 0, 316.375], ["影音室", 0, 328.2916666666667]];
 // Regions are in V45 drawing units. Original overhead renders use their own image registration.
 const levels=['前庭与后院','一楼','二楼','三楼','地下室','钢琴夹层'];
 const regions=[
@@ -11,19 +11,35 @@ const regions=[
 ];
 const svgbox=[[0,0,100,100],[-142,-110,1292.5,897.5],[-90,-110,1292.5,897.5],[-90,-110,1292.5,897.5],[-90,-110,1497,930],[-17,-17,884,579]];
 const topbox=[null,[112,22,156,99,1085,697],[16,13,288,191,1087,680],[15,12,290,183,1087,680],[16,12,289,162,1291,712],[18,19,283,157,1291,712]];
-levels.forEach((n,i)=>$('level').add(new Option(n,i)));
+levels.forEach((n,i)=>{
+ const b=document.createElement('button');b.textContent=n;
+ b.onclick=()=>{$('level').value=i;plan()};$('level').append(b)
+});
+let planToken=0,planURL;
+async function drawPlan(path){
+ const token=++planToken, im=$('mapimg');
+ im.style.visibility='hidden';
+ try{
+  const blob=await readAsset(path);
+  if(token!==planToken)return;
+  if(planURL)URL.revokeObjectURL(planURL);
+  im.src=planURL=URL.createObjectURL(blob)
+ }catch{if(token===planToken)im.src=path}
+}
 let overhead=false,zoomed=false;
 function fitPlan(){
  const im=$('mapimg'),a=$('atlas');
  if(!im.naturalWidth||!a.clientWidth)return;
  $('paper').style.width=(zoomed?Math.max(a.clientWidth*1.6,1050):Math.min(a.clientWidth,(innerHeight*.91-126)*im.naturalWidth/im.naturalHeight))+'px'
 }
-$('mapimg').onload=fitPlan;window.addEventListener('resize',fitPlan);
+$('mapimg').onload=()=>{$('mapimg').style.visibility='visible';fitPlan()};window.addEventListener('resize',fitPlan);
 function plan(){
  const k=+$('level').value, top=overhead&&k>0;
  $('top').hidden=!k;$('layout').textContent=k?'家具布置':'庭院平面';
  $('layout').classList.toggle('on',!top);$('top').classList.toggle('on',!!top);
- $('mapimg').src='plans/'+(top||!k?k+'.png':'V45-plan'+k+'.svg');
+  Array.from($('level').children).forEach((b,i)=>b.classList.toggle('on',i===k));
+ $('level').children[k].scrollIntoView({block:'nearest',inline:'nearest'});
+ drawPlan('plans/'+(top||!k?k+'.png':'V45-plan'+k+'.svg'));
  $('paper').querySelectorAll('button').forEach(b=>b.remove());$('areas').replaceChildren();
  zoomed=false;$('zoom').textContent='放大';
  let rows=regions[k].slice();
@@ -46,6 +62,7 @@ function panel(video){
  stop();$('menu').hidden=true;
  for(const id of ['atlas','areas','zoom','level','layout','top'])$(id).hidden=video;
  for(const id of ['movie','chapter','vname'])$(id).hidden=!video;
+ if(!video)overhead=false;
  $('panel').showModal();
  if(video){$('movie').play().catch(()=>{})}
  else{$('level').value=[0,1,2,3,5,4][tour.floors.indexOf(scene.floor)];plan()}
@@ -54,7 +71,7 @@ $('mapbtn').onclick=()=>panel(false);$('film').onclick=()=>panel(true);
 $('panel').onclose=()=>$('movie').pause();$('exit').onclick=()=>$('panel').close();
 $('level').onchange=plan;$('layout').onclick=()=>{overhead=false;plan()};$('top').onclick=()=>{overhead=true;plan()};
 $('zoom').onclick=()=>{zoomed=!zoomed;$('zoom').textContent=zoomed?'复原':'放大';fitPlan()};
-chapters.forEach(([name,night,t])=>$('chapter').add(new Option(name+(night?' · 夜':' · 昼'),t)));
+chapters.forEach(([name,night,t])=>$('chapter').add(new Option(name+(night?' · 夜 ':' · 昼 ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'),t)));
 $('chapter').onchange=()=>{$('movie').currentTime=+$('chapter').value;$('movie').play()};
 $('movie').ontimeupdate=()=>{if(document.activeElement!==$('chapter'))$('chapter').selectedIndex=chapters.findLastIndex(a=>a[2]<=$('movie').currentTime)};
 window.updateNear=()=>{

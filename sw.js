@@ -1,6 +1,6 @@
-const shell='home45-shell-v5',media='home45-4k-day40-v1';
+const shell='home45-shell-v6',media='home45-4k-day40-v1';
 const base=new URL('./',self.location.href);
-const core=['index.html','vendor/pannellum.js?v=mobile2','vendor/pannellum.css','scenes.js?v=3','routes.js?v=4','tour.js?v=5','guide.js?v=4'];
+const core=['index.html','vendor/pannellum.js?v=mobile2','vendor/pannellum.css','scenes.js?v=3','routes.js?v=4','tour.js?v=6','guide.js?v=6'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(shell);
  await store.addAll(core.map(name=>new Request(new URL(name,base),{cache:'reload'})));
@@ -8,9 +8,10 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function serve(req,path){
- if(!path||path==='index.html'){
+ if(!path||path==='index.html'||path==='start.html'){
   const stored=await (await caches.open(shell)).match(new URL('index.html',base));
-  if(stored)return stored;
+  if(stored&&!new URL(req.url).searchParams.has('refresh'))return stored;
+  return fetch(req).catch(()=>stored);
  }
  if(core.includes(path+new URL(req.url).search)){
   return (await (await caches.open(shell)).match(req))||fetch(req);
@@ -18,7 +19,7 @@ async function serve(req,path){
  const hit=await (await caches.open(media)).match(req.url);
  if(!hit)return fetch(req);
  const range=req.headers.get('range');
- if(path!=='preview.mp4'||!range)return hit;
+ if(path!=='tour-open.mp4'||!range)return hit;
  const m=/^bytes=(\d+)-(\d*)$/.exec(range);
  if(!m)return fetch(req);
  const blob=await hit.blob(),n=blob.size,a=Number(m[1]),b=m[2]?Math.min(n-1,Number(m[2])):n-1;
@@ -29,6 +30,6 @@ self.addEventListener('fetch',e=>{
  const req=e.request;
  if(req.method!=='GET'||!req.url.startsWith(base.href))return;
  const path=new URL(req.url).pathname.slice(base.pathname.length);
- if(path===''||path==='index.html'||core.includes(path+new URL(req.url).search)||/^(panos\/|plans\/|preview\.mp4$)/.test(path))
+ if(path===''||path==='index.html'||path==='start.html'||core.includes(path+new URL(req.url).search)||/^(panos\/|plans\/|tour-open\.mp4$)/.test(path))
   e.respondWith(serve(req,path).catch(()=>fetch(req)));
 });

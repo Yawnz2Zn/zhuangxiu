@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我们的家</title><link rel="stylesheet" href="vendor/pannellum.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#342b24;color:#fff9ee;font:16px system-ui}#view{position:absolute;inset:0}header,footer{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;background:#35271ce6;border:1px solid #dbc49c66;border-radius:24px;white-space:nowrap;max-width:96vw;overflow:auto}header{top:max(10px,env(safe-area-inset-top));padding:9px 20px;font-family:Georgia,serif}small{color:#e5c69c;letter-spacing:2px;margin-right:10px}footer{bottom:max(12px,env(safe-area-inset-bottom))}button,select{cursor:pointer;border:0;color:inherit;background:transparent;font:inherit;font-size:14px;padding:11px;border-radius:22px}button:hover,button.on,select{background:#f7ecd8;color:#432d1d}#menu{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);width:min(440px,94vw);background:#fff7e9;color:#453324;padding:14px;border-radius:18px;max-height:60dvh;overflow:auto}#rooms button{display:block;width:100%;text-align:left;border-bottom:1px solid #dccfb9}#note{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#39291ee0;padding:10px 16px;border-radius:14px;pointer-events:none}#note:empty{display:none}.pnlm-hotspot.pin{width:auto;height:auto;background:#fff7e9ed;color:#453324;border:1px solid #be9761;border-radius:24px;padding:10px 16px;white-space:nowrap;cursor:pointer}@media(max-width:480px){button{padding:11px 8px}small{font-size:11px}}@media(orientation:landscape) and (max-height:500px){#menu{bottom:70px;max-height:calc(100dvh - 135px)}}
+
+body{background:#443b30 center/cover no-repeat;height:100dvh}
+#view{background:transparent}
+#menu{max-height:min(65dvh,580px);box-shadow:0 14px 70px #1d14094d}
+#rooms button{display:flex;gap:14px;align-items:center;padding:8px}
+#rooms img{width:96px;height:54px;object-fit:cover;border-radius:8px}
+#rooms .active{background:#ebdeca}
+header{pointer-events:none}#note{font-size:14px}
+.pnlm-hotspot.pin{font-size:14px;box-shadow:0 3px 18px #38271b33}
+footer{max-width:98vw;gap:0}footer button{padding:12px 10px}
+@media(max-width:420px){footer button{padding:11px 7px;font-size:13px}}
+@media(max-height:500px){#menu{max-height:calc(100dvh - 128px);bottom:66px}}
+.pnlm-load-box{display:none!important}
+ 
+dialog{width:min(1180px,96vw);max-width:96vw;max-height:94dvh;border:0;padding:12px;border-radius:18px;background:#faf7ef;color:#24473b}
+dialog::backdrop{background:#17140dcc}
+.bar,#areas,#near{display:flex;align-items:center;gap:4px;overflow:auto;white-space:nowrap}
+.bar button,#areas button,#near button{flex:none}
+#exit{margin-left:auto}dialog button.on,dialog button:hover{background:#24473b;color:white}
+#atlas{overflow:auto;max-height:calc(91dvh - 171px);background:#f4f1ea}
+#paper{position:relative;margin:auto}
+#mapimg{display:block;width:100%}
+.zone{position:absolute;padding:0;background:none;border-radius:3px}
+.zone:hover,.zone:focus-visible{background:#a9884e35;outline:2px solid #b98a42;outline-offset:-2px}
+#movie{width:100%;max-height:calc(91dvh - 115px);background:black}
+#chapter{max-width:100%}
+#near{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:95vw}
+#near button{background:#332a21bb;color:white;border-radius:20px;padding:7px 11px;font-size:13px}
+#areas{padding-top:5px}#areas button{background:#eee7d8;color:#27463a}
+[hidden]{display:none!important}
+@media(max-width:520px){dialog{padding:6px}.bar button,.bar select,footer button{font-size:12px;padding:11px 5px}#near{bottom:calc(69px + env(safe-area-inset-bottom))}}
+#note:not(:empty){pointer-events:auto;cursor:pointer;white-space:nowrap}body{background-size:cover;background-position:center}#stairs{width:min(320px,90vw);height:auto;background:#fff8ec;color:#433423;padding:18px;text-align:center;border:0;border-radius:20px}
+#stairs button{display:block;width:100%;margin:8px 0;background:#ede2d1;color:#372919}
+#stairs button:last-child{background:none;margin:0}
+#stairs::backdrop{background:#23190f66}
+#view .pin{white-space:nowrap;font-size:13px;padding:7px 10px;background:#372b20b8;border-radius:22px;color:white;cursor:pointer}
+#boot{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:radial-gradient(ellipse at top left,#fffdf6,#e9e2d6);color:#24473b;overflow:auto;text-align:center;padding:18px}
+#boot section{width:min(420px,100%);padding:20px 0}#boot h1{font:normal 32px Georgia,serif;letter-spacing:5px;margin:0 0 20px}
+#boot progress{width:100%;height:10px;accent-color:#24473b}#boot p{font-size:14px;line-height:1.65;margin:10px 0}
+#boot #meter{font-variant-numeric:tabular-nums;font-size:17px}#boot button,#retry{background:#24473b;color:#fff8ea;padding:10px 20px;margin:6px}
+#boot #skip{background:transparent;color:#24473b;border:1px solid #24473b}
+#level{display:flex;overflow:auto;gap:3px;margin:4px 0}#level button{flex:none;padding:8px 10px}
+#note{max-width:95vw}#note:not(:empty){white-space:normal;width:max-content}
+@media(max-height:440px){#boot section{padding:0}#boot h1{margin:0;font-size:24px}#boot p{margin:5px 0}}
+</style>
+<div id="boot"><section><h1>我们的家</h1><p id="phase">正在检查本机缓存</p>
+<progress id="bar" max="100" value="0"></progress><p id="meter">准备全景和户型图…</p>
+<p id="detail">首次下载约 240 MB，建议连接 Wi-Fi 并保持页面打开。</p>
+<button id="again" hidden>重试未完成的文件</button><button id="skip">先进入，继续下载</button></section></div>
+<div id="view"></div><header><span id="title">我们的家</span></header>
+<div id="note" role="status"></div>
+<section id="menu" hidden><div id="saved" style="font-size:13px;margin:2px 0 12px"></div><button id="retry">查看下载进度</button><select id="floor" aria-label="楼层"></select><div id="rooms"></div></section>
+<dialog id="panel"><div class="bar"><button id="layout">家具布置</button><button id="top">原俯视图</button><button id="zoom">放大</button><strong id="vname" hidden>全屋漫游 · 37 章</strong><button id="exit" autofocus>关闭</button></div>
+<div id="level" role="group" aria-label="楼层平面图"></div><div id="atlas"><div id="paper"><img id="mapimg" alt="点击房间进入实景"></div></div><div id="areas"></div>
+<video id="movie" controls playsinline preload="none" src="tour-open.mp4" hidden></video><select id="chapter" aria-label="视频章节" hidden></select></dialog>
+<div id="near"></div><footer><button id="mapbtn">户型</button><button id="film">视频</button><button id="nav">楼层</button><button id="light">8K</button><button id="next">下一站</button><button id="auto">自动</button><button id="gyro">感应</button><button id="full">全屏</button></footer>
+<dialog id="stairs" aria-label="钢琴夹层楼梯间"><strong>钢琴夹层 · 楼梯间</strong>
+<button data-go="18">↑ 上一楼 · 楼梯与饮水台</button>
+<button data-go="38">↓ 下负一楼 · 茶室与台球区</button>
+<button data-go="42">↓ 下负一楼 · 影音室</button>
+<button>留在夹层</button></dialog>
+<script src="vendor/pannellum.js?v=mobile2"></script><script src="scenes.js?v=3"></script><script src="routes.js?v=4"></script><script src="tour.js?v=6"></script><script src="guide.js?v=6"></script></html>
