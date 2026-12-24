@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家 · 四层设计手册 · 外标尺寸 · Maison 45</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#223f39;font:15px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1560px;margin:auto;padding:0 3vw 30px}header,nav,.row,.tools,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #d8d3c7;justify-content:space-between}strong{font:22px Georgia;letter-spacing:3px}small{font-size:13px;color:#736c5e}button,a{cursor:pointer;color:inherit;background:none;text-decoration:none;border:0;border-radius:6px;font:inherit;padding:7px 13px}button:hover,a:hover{background:#e7dfce}button.on{background:#24493f;color:#fff}details{position:relative}summary{cursor:pointer}details div{position:absolute;right:0;top:34px;width:195px;z-index:9;background:white;box-shadow:0 8px 30px #192f3024;padding:10px}details a{display:block}.row{justify-content:space-between;margin:18px 0}h1,h2,p{margin:0}h1{font:600 27px "SimSun",serif}h2{font-size:19px}article{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px}section,aside{background:#fffdf8;border-radius:12px;padding:16px;min-width:0}section{align-self:start}.tools{justify-content:space-between;font-size:14px}.tools button{padding:4px 10px}#stage{overflow:hidden;touch-action:none;cursor:grab;margin:10px 0}#paper>*{display:block;width:100%;max-height:74vh;object-fit:contain}footer{justify-content:space-between;border-top:1px solid #e4ded2;padding-top:9px;color:#756957;font-size:13px}.off .labels{display:none}aside{padding:20px}aside p{font-size:14px;margin:8px 0 15px;color:#635c50}.k{font:13px Georgia;color:#996239;letter-spacing:2px;margin-bottom:8px}figure{margin:0;cursor:zoom-in}figure img{width:100%;display:block;border-radius:6px}figcaption{font-size:13px;margin:5px 0 13px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards img{aspect-ratio:1.6;object-fit:cover}aside figure:first-child{grid-column:1/-1}#gallery{grid-template-columns:repeat(2,1fr);gap:16px}dialog{background:#161e1c;color:white;border:0;padding:12px;max-width:98vw;max-height:98vh}dialog::backdrop{background:#111b19da}dialog img{display:block;max-width:93vw;max-height:82vh}dialog .row{margin:0}dialog button:hover{background:#53605b}#detail svg{display:block;width:100%;aspect-ratio:221/172;height:auto;margin:10px 0}#detail{background:#f5f1e9;border-radius:6px;overflow:hidden}#switch{background:#ece7da;padding:4px;border-radius:8px}#switch button.on{background:#915633}#switch button{font-size:14px} [hidden]{display:none!important}@media(max-width:980px){article{grid-template-columns:1fr}aside .cards{grid-template-columns:repeat(3,1fr)}aside figure:first-child{grid-column:auto}header{gap:12px}nav{order:3;width:100%}button{padding:6px 8px}#detail{float:left;width:42%;margin:0 15px 10px 0}.cards{clear:both}}@media(max-width:610px){main{padding:0 10px}body{font-size:14px}section{padding:6px}h1{font-size:22px}.row{gap:12px}#gallery,aside .cards{grid-template-columns:1fr 1fr}#detail{float:none;width:100%}strong{font-size:17px}nav{justify-content:space-between}nav button{padding:5px}}#paper.nodim .dims{display:none}
+</style>
+<main><div style="display:flex;justify-content:flex-end;gap:20px;padding:12px 0;font-size:14px"><a style="color:#24473b" href="Tour.html">全屋影集 ↗</a><a style="color:#24473b" href="../visit.html">实景 VR ↗</a></div><header><div><strong>MAISON 45</strong>　<small>四层设计手册 · 外标尺寸</small></div><nav id="floors"></nav><details><summary>更多资料</summary><div><a href="../visit.html">实景 VR ↗</a><a href="Tour.html">全屋图册 ↗</a><a href="Courts.html">前后院详图 ↗</a><a id="legacy">旧版交互手册 ↗</a><a href="Maison45-legacy.html#B2">反向围坐方案 ↗</a><a href="Plan-Compare.webp">客厅三图对照</a><a href="Plan-2F-changes.webp">二楼拆改</a><a href="ideas.html">分区案例</a></div></details></header>
+<div class="row"><h1 id="title"></h1><div id="switch"><button onclick="change(1,0)">方案一 · 竖向分隔</button><button onclick="change(1,1)">方案二 · 横向盥洗台</button></div></div>
+<article><section><div class="tools"><nav id="modes"></nav><div id="zoom"><button onclick="scaleBy(.8)">−</button><button id="pct" onclick="reset()">100%</button><button onclick="scaleBy(1.25)">＋</button></div></div>
+<div id="stage"><div id="paper"></div></div><div id="gallery" class="cards"></div><footer id="legend"><span>外标尺寸以毫米计 · 依据模型绘制，施工前请复尺</span><button onclick="document.querySelector(&quot;#paper&quot;).classList.toggle(&quot;nodim&quot;)">切换尺寸</button><button onclick="document.querySelector('#paper').classList.toggle('off');this.textContent=this.textContent=='隐藏标注'?'显示标注':'隐藏标注'">隐藏标注</button></footer></section>
+<aside><div class="k" id="size"></div><h2 id="topic"></h2><div id="detail"></div><p id="note"></p><div class="cards" id="thumbs"></div></aside></article></main>
+<dialog id="light"><img id="photo"><div class="row"><button onclick="show(index-1)">←</button><span id="caption"></span><button onclick="show(index+1)">→</button><button onclick="el('light').close()">关闭 ×</button></div></dialog>
+<script>
+const C='#30463f',J='#917456',W='#fffcf5',B='#c59d77',G='#528982',alt=false,vF=0
+let f,s,tags
+function rect(x,y,w,h,fill,st='none',r=0,sw=1.3){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function line(a,c=C,w=7,d=''){s+='<polyline points="'+a+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+d+'"/>'}
+function circ(x,y,r,fill,st=J){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+st+'" stroke-width="1.2"/>'}
+function label(x,y,str,i=-1,n=15){tags+='<g '+(i>=0?'class="tag" onclick="select('+i+')"':'')+'><text x="'+x+'" y="'+y+'" font-size="'+n+'" font-weight="600" fill="'+C+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:#fffaf1;stroke-width:4;stroke-linejoin:round">'+str+'</text></g>'}
+function cabinet(x,y,w,h,n=3){rect(x,y,w,h,'url(#oak)',J,2);for(let j=1;j<n;j++)line(w>h?[x+w*j/n,y,x+w*j/n,y+h]:[x,y+h*j/n,x+w,y+h*j/n],J,1)}
+function tree(x,y,r=22){circ(x,y,r*.67,'#a58b6d');for(let i=0;i<9;i++)s+='<ellipse cx="'+x+'" cy="'+(y-r*.55)+'" rx="'+r*.29+'" ry="'+r*.62+'" transform="rotate('+i*40+' '+x+' '+y+')" fill="'+['#7c946d','#9da77e','#566e51'][i%3]+'"/>'}
+function chair(x,y,ang=0){s+='<g transform="translate('+x+' '+y+') rotate('+ang+')">';rect(-22,-21,44,44,'#e9d7b9',J,12);rect(-22,-25,44,9,B,J,5);s+='</g>'}
+function couch(x,y,w,h,n=3){rect(x+3,y+4,w,h,'#57493325','none',16);rect(x,y,w,h,'#f1e9d9',J,14);for(let j=0;j<n;j++){let z=(w-24)/n;rect(x+12+j*z,y+5,z-1,h-23,'#fff9ee','#c4b5a0',9);rect(x+12+j*z,y+h-21,z-1,17,'#e7decb','#c4b5a0',6)}rect(x+16,y+h-38,29,26,'#a7a889','none',6)}
+function bed(x,y,w=180,h=204){rect(x-9,y+4,w+18,h,'#6a574828','none',10);rect(x,y,w,h,'#fffcf6',J,7);rect(x,y,w,h-57,'#eee1cd','#b49b82',5);rect(x,y+24,w,43,f===2?'#cca597':'#909378');for(let j of [0,1]){rect(x+6+j*w/2,y+h-49,w/2-12,39,W,'#bdad96',7);if(w>155){let q=x+(j?w+4:-45);cabinet(q,y+h-44,41,41,1);circ(q+20,y+h-24,12,'#f8edc5')}}}
+function stair(x,y,u,v){rect(x,y,u-x,v-y,'#e5e3d9',C);for(let p=x+18;p<u-68;p+=22)line([p,y,p,v],'#9e9e91',1.4);line([x,(y+v)/2,u-68,(y+v)/2],C,4);label((x+u)/2,(y+v)/2,'楼梯',-1,14)}
+function gap(x,y,u,v){line([x,y,u,v],'#fffdf6',12)}
+function slide(x,y,u,v){gap(x,y,u,v);line([x,y,(x+u)/2,(y+v)/2],J,3)}
+function wc(x,y){rect(x-29,y-18,58,36,W,'#77918e',18);rect(x+20,y-19,12,38,W,'#77918e',3);circ(x-6,y,11,'#dae9e7','#b6c8bf')}
+function topWC(x,y){s+='<g transform="translate('+x+' '+y+') rotate(-90)">';wc(0,0);s+='</g>'}
+function basin(x,y,w,h){rect(x,y,w,h,'#c7af8d',J,3);rect(x+6,y+6,w-12,h-12,W,'#9c927f',8);circ(x+w/2,y+h/2,2,J)}
+function shower(x,y,w,h){rect(x,y,w,h,'#b4cecb','#527b78',1);line([x,y,x+w,y+h],'#d9e4e1',1);line([x+w,y,x,y+h],'#d9e4e1',1);circ(x+12,y+12,4,W);label(x+w/2,y+h/2,'淋浴',-1,12)}
+function mobile(x,y,u,v){
+ circ(x+2,y+3,37,'#51433824','none');circ(x,y,37,'#705648','#443832');circ(x,y,34,'#523f35','#96775f')
+ for(let a of [0,1.9,4.1])circ(x+14+7*Math.cos(a),y+7*Math.sin(a),4,'#ffe3ae','#ffeac5')
+ tree(x-13,y+1,10);circ(u,v,21,'#fff9ee','#94897d');circ(u,v,19,'none','#b7ab9e')
+ s+='<g transform="translate('+u+' '+v+') rotate(-15)">';rect(-12,-8,24,17,'#dcceb7',J,1);line([-8,-3,7,-3],C,1);line([-8,0,4,0],J,1);s+='</g>'
+}
+function relax(x,y,a,i){
+ s+='<g transform="translate('+x+' '+y+') rotate('+a+')">'
+ rect(-42,-46,84,92,'#aa6949','#804c32',20);rect(-28,-39,56,52,'#d7a178',J,11)
+ for(let j of [-40,28])rect(j,-32,12,62,'#bd805c','#955e43',6)
+ rect(-31,12,62,29,'#c0845b','#985c3d',10);rect(-24,24,48,16,'#d59a71',J,6)
+ s+='</g>';label(x,y-4,vF===1&&alt?'阅读椅':'按摩椅',i,12)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const l=(x,y,t,n=13)=>label(x,y,t,-1,n),wall=(...a)=>line(a,C,8),windowLine=(...a)=>{line(a,'#c4dfdd',11);line(a,'#fff',2)},pier=(x,y,w=21,h=21)=>{rect(x-2,y-2,w+4,h+4,W,J);rect(x,y,w,h,C)},rug=(x,y,w,h,r=8)=>{rect(x,y,w,h,'#e6d9c6','#bda889',r);rect(x+6,y+6,w-12,h-12,'url(#weave)','#fff7e7',r)}
+function rotate(x,y,a,cb){s+='<g transform="translate('+x+' '+y+') rotate('+a+')">';cb();s+='</g>'}
+function zone(x,y,name){label(x,y,name,-1,16)}
+function pc(x,y){rect(x-26,y,52,6,C,J,2);rect(x-20,y+10,40,14,'#f1f1e8',J,2);for(let i=0;i<3;i++)line([x-17,y+13+i*4,x+17,y+13+i*4],J,.7);circ(x+27,y+17,4,W)}
+function table(x,y,w,h,n){rect(x,y,w,h,'#d4af88',J,8);rect(x+4,y+4,w-8,h-8,'#f4e5ce',J,6);for(let i=0;i<n;i++)for(let d of [0,1]){let cx=x+(i+.5)*w/n,cy=y+20+d*(h-40);chair(cx,y+(d?h+23:-23),d*180);circ(cx,cy,12,W);circ(cx,cy,8,'#efe6d8');line([cx+16,cy-8,cx+16,cy+8],J,1.6)}tree(x+w/2,y+h/2,13)}
+function lounge(x,y,color){circ(x,y,45,color,J);circ(x,y,36,'#e7ceb2');for(let i=-3;i<=3;i++)line([x+i*8,y-22+Math.abs(i)*3,x+i*5,y+14],color,2);circ(x,y+2,15,color)}
+function wash(x,y,w,h){basin(x,y,w,h);circ(x+w*.5,y+4,3,C);line([x+w*.5,y+4,x+w*.5,y+12],C,2)}
+function slideDoor(x,y,w){line([x,y,x+w,y],'#eef4eb',10);line([x,y-2,x+w*.6,y-2],G,3);line([x+w*.4,y+2,x+w,y+2],G,3)}
+function closet(y,H){let cy=531;wall(725,y,725,cy-81);wall(725,cy+81,725,H)
+ for(let d of [-1,1]){for(let i=0;i<4;i++)line([720+i*3,cy+d*81,723+i*1.5,cy+d*57],J,1.5)}
+ line([725,cy-55,725,cy+55],J,2,'6 5');l(677,cy,'双开暗藏门')
+
+
+
+
+
+
+
+ cabinet(738,386,348,58,7);l(838,415,'衣柜与展示柜');cabinet(737,616,206,58,4);l(830,643,'挂衣区');line([944,676,1026,676],G,5);l(985,651,'全身镜');rect(1027,444,59,172,'#d6b699',J,3);circ(991,530,18,'#f6e6cc');l(1055,530,'梳妆台',11);cabinet(1027,616,58,59,1);windowLine(1086,464,1086,589)
+ rug(754,cy-42,219,84,42);zone(866,cy,'衣帽间',f==2?'3.57 × 3.05':'3.56 × 2.98')}
+function tracks(x,y,L,v=false){for(let i=0;i<3;i++){let p=i*L/3,q=p+L/3,t=3*i-3;line(v?[x+t,y+p,x+t,y+q]:[x+p,y+t,x+q,y+t],G,3)}}
+function main(floor,b=false){f=floor;tags='';s='';let [w,h]=[[0,0],[1085,697],[1086.5,679.5],[1086.5,679.5],[1291,712],[850,545]][f]
+ rect(0,0,w,h,f==2?'url(#parquet)':'url(#grid)',C,0,12)
+ if(f<=3)stair(725,0,w,194)
+ if(f==1){
+ windowLine(0,44,0,251);windowLine(0,313,0,521);windowLine(w,395,w,614);rect(-133,448,124,249,'none',J);cabinet(-40,461,29,76,1);l(-83,501,'鞋柜',11);gap(0,551,0,687);line([0,687,100,687],J,4);s+='<path d="M0 587A100 100 0 0 1 100 687" stroke="#ab8058" fill="none" stroke-dasharray="5 4"/>';l(62,618,'入户 →',16)
+ rug(20,33,145,167,50);relax(80,110,-39,-1);circ(148,50,16,W);tree(27,27,16)
+ cabinet(190,5,76,42,1);cabinet(272,5,155,42,3);tree(233,27,15);circ(405,24,12,W);l(321,29,'高低斗柜');zone(299,104,'阅读区','4.43 × 2.82')
+ rug(185,316,270,256);s+='<path d="M192 369Q188 311 242 305Q362 285 427 323C451 355 429 391 388 376Q318 351 236 390Q194 401 192 369Z" fill="#fffaf0" stroke="#917456" stroke-width="2"/><path d="M204 362Q201 323 248 318Q350 300 425 338" stroke="#ceb69c" stroke-width="5" fill="none"/>';l(316,b?319:336,'长沙发',15);mobile(320,450,257,475);l(320,507,'茶几');rotate(466,450,90,()=>couch(-39,-37,78,74,1));l(468,451,'单椅')
+ cabinet(176,230,b?267:243,47,5);pc(319,239);chair(321,205);l(248,254,'包柱书桌');pier(180,274);line([10,284,74,284],J,2,'7 7');line([115,284,179,284],J,2,'7 7');l(95,267,'圆弧角');l(65,159,'',12)
+ cabinet(150,656,377,36,6);rect(244,651,188,7,C);l(338,676,'电视与长柜');tree(541,665,21);zone(321,598,'客厅','5.91 × 3.90')
+ 
+if(b){
+rect(443,121,155,174,'#e7eee8');wall(446,187,446,290,594,290,594,191);wall(446,191,520,191);windowLine(446,121,446,187);wash(450,145,64,42);l(482,167,'台盆',10);l(551,153,'开放干区',11)
+line([521,191,587,191],G,3);line([521,191,521,257],G,2,'4 3');s+='<path d="M587 191A66 66 0 0 1 521 257" stroke="#a56e45" stroke-dasharray="4 3" fill="none"/>'
+rect(451,213,66,45,W,G,5);rect(459,224,48,20,'#dce9e5',G,9);for(let x=458;x<515;x+=6)for(let y of [216,247])line([x,y,x,y+8],G,1);l(484,236,'蹲厕',11);shower(535,213,52,47);zone(515,81,'湿区','1.40 × 0.90')
+}else{
+rect(419,124,179,171,'#eff1e8');rect(507,131,83,154,'#deebe7')
+wall(504,128,594,128,594,291,423,291,423,284);wall(504,214,504,288);windowLine(423,218,423,284);wash(426,241,74,44);l(463,266,'洗手台',11)
+l(462,174,'干区');l(405,163,'入口 →',11);l(462,229,'水纹玻璃',10)
+line([504,139,504,213],G,4);line([504,139,578,139],G,2,'4 3');circ(500,206,2.6,J);s+='<path d="M504 213A74 74 0 0 0 578 139" stroke="#a56e45" stroke-dasharray="4 3" fill="none"/>'
+circ(562,177,10,'#b4cecb',G);line([562,177,590,177],G,2);l(547,161,'淋浴',12);l(542,198,'↶ 内开',10)
+rect(508,216,44,66,W,G,5);rect(520,223,20,51,'#dce9e5',G,8);for(let y=224;y<278;y+=5)for(let x of [511,543])line([x,y,x+6,y],G,1);l(530,247,'蹲厕',11);zone(515,87,'客卫','1.64 × 1.54')
+}
+rect(554,272,44,23,C);rect(465,295,112,18,'#ead2ae',J);l(521,305,'壁炉');l(656,246,'过厅',15);pier(715,191,20,20)
+windowLine(1085,279,1085,373);l(1041,294,'后院窗',11)
+ cabinet(727,221,357,57,6);cabinet(725,277,60,107,1);l(755,332,'岛台');cabinet(1019,278,65,100,1);l(1051,328,'台面')
+ for(let x of [816,854])circ(x,249,15,C);l(835,290,'灶台');wash(926,229,62,38);rect(930,349,22,35,C);cabinet(952,347,65,33,2);line([725,382,1085,382],G,2);for(let i=0;i<4;i++)line([912+i*4,347,912+i*4,381],G,2);l(881,402,'玻璃折门 →');zone(906,336,'厨房','3.60 × 1.61')
+ table(705,468,190,84,3);l(799,611,'六人长桌');zone(986,508,'餐厅','3.60 × 3.12')
+ cabinet(685,650,281,43,5);rect(741,657,37,30,C,J,4);for(let x of [903,916,929,942])circ(x,673,5,C);l(842,673,'一体餐边柜');rect(969,624,111,69,'#766c61',J,4);line([1024,625,1024,693],W,2);l(1024,662,'双门冰箱')
+ }
+ if(f==2||f==3){
+ let F=f==2,A=289.5,H=h;windowLine(0,A+20,0,H-27);rect(0,279.5,585,10,C);wall(F?715:670,A-5,725,A-5);pier(715,185)
+ if(F){
+ windowLine(0,16,0,133);wall(374,0,374,280);slideDoor(374,6,0);gap(374,7,374,87);line([374,7,296,7],J,3);bed(59,73,150,200);cabinet(18,235,35,37,1);circ(35,252,11,W);cabinet(312,144,56,132,2);l(339,205,'衣柜');zone(149,38,'客卧','3.69 × 2.80')
+ rect(379,99,190,181,'#eee9dd',J);wall(374,95,573,95,573,280);slideDoor(499,95,70);rotate(523,249,180,()=>wash(-36,-20,72,41));l(523,250,'洗手台',11);shower(381,182,100,96);tracks(381,182,100);tracks(481,182,96,true);rotate(413,143,180,()=>wc(0,0));l(414,143,'坐厕',11);cabinet(569,137,21,95,1);circ(579,202,8,W);l(632,181,'饮水台');zone(478,49,'客卫','1.90 × 1.81')
+ line([585,284,585,349],J,3);line([715,284,715,349],J,3);s+='<path d="M585 349A65 65 0 0 0 650 284A65 65 0 0 0 715 349" stroke="#a47d54" fill="none" stroke-dasharray="4 3"/>';l(649,279,'双开拱门')
+ cabinet(39,632,120,40,2);l(99,652,'玻璃斗柜');cabinet(260,316,180,35,3);l(350,333,'组合柜');rect(27,328,158,67,'#705747',J,32);chair(106,435);l(106,355,'曲线桌',12);lounge(608,606,'#bc7857');l(608,607,'懒人椅');circ(530,584,17,B)
+ }else{
+ windowLine(0,0,565,0);wall(565,0,565,72);wall(565,212,565,287);windowLine(565,72,565,212);line([565,72,598,77,565,82],G,3);line([565,212,598,207,565,202],G,3);l(500,146,'双开折叠门');cabinet(587,5,110,20,1);tree(642,15,13);l(639,46,'壁灯与花台');cabinet(345,6,210,72,3);for(let x of [380,450])circ(x,43,25,'#9aa5a2');wash(492,17,52,44);l(422,94,'洗烘台')
+ rug(13,36,176,195,78);rotate(71,109,90,()=>couch(-65,-37,130,74,2));chair(152,184,144);circ(144,116,22,W);tree(44,235,27);zone(329,178,'阳光房','5.65 × 2.80');slideDoor(585,284,85);tree(49,635,32);rotate(83,528,33,()=>couch(-42,-39,84,78,1));circ(148,587,20,B);l(83,527,'休闲椅')
+ }
+let yy=373,by=203.5;rect(722.5,by,364,yy-by,'#e3ede9');rect(722.5,by-9.5,364,9.5,C);rect(722.5,yy,364,9,C);rect(722.5,by,9,F?74:63,C);let x=F?867:850;wall(x,by,x,F?296:266.5)
+ if(F){wash(736,211,128,49);shower(876,205,208,82);rect(910,205,78,15,"#a47a54");l(949,213,"壁龛",10);tracks(876,287,127);windowLine(1003,292,1083,292);rotate(1045,330,0,()=>wc(0,0));l(799,273,'双抽洗手台')}else{cabinet(730,206,113,46,2);l(786,229,'收纳柜');shower(955,204,129,87);rect(957,204,78,15,"#a47a54");l(996,212,"壁龛",10);tracks(955,291,89);windowLine(955,206,955,288);topWC(909,238);basin(1044,291.7,41,79.8);windowLine(w,210,w,283);windowLine(1044,291,w,291)}
+zone(924,339,'卫浴区');closet(yy+9,H)
+ let bx=F?261:267;rug(F?190:223,F?394:443,F?321:269,F?240:227);bed(bx,H-213);zone(323,382,'卧室与休闲区',F?'7.21 × 3.90':'7.22 × 3.90');l(bx+90,H-107,'双人床')
+ }
+
+if(f==4){
+ stair(930,0,w,194);rect(8,90,169,170,'#c9deda',G);l(115,175,'天井',18);rotate(39,223,90,()=>couch(-67,-33,134,66,2));circ(35,321,18,W);tree(86,288,23)
+ table(268,75,206,83,2);zone(628,145,'茶室与平台','5.51 × 2.65');wall(792,0,792,712);for(let i=0;i<3;i++)rect(792+i*18,2,18,434,'#ddc6a5',J)
+ for(let p of [[179,265,72,50],[369,265,50,50],[731,270,61,41],[910,185,46,61],[1151,403,51,51]])pier(...p)
+ cabinet(258,272,106,36,3);cabinet(426,272,166,36,3);rect(289,425,204,112,'#597d6c','#966033',9,10)
+ for(let x of [294,391,488])for(let y of [430,532])circ(x,y,5,C)
+ for(let i=0;i<5;i++)circ(327+12*i,454+6*(i%2),5,[W,B,'#8a4030',W,C][i]);line([414,511,482,455],'#f2d3a4',3);l(390,481,'台球桌',16)
+ cabinet(140,675,62,35,2);l(171,692,'鞋柜',10);cabinet(218,674,459,35,7);l(420,685,'玻璃长柜');zone(475,608,'娱乐区','5.51 × 3.97');rug(905,305,263,290,65);rotate(1042,317,180,()=>couch(-123,-40,246,80));l(1042,319,'观影沙发',16);for(let y of [505,558])chair(858,y,90);cabinet(803,460,51,191,1);l(835,600,'吧台');cabinet(1211,270,71,174,3);l(1246,350,'设备柜');circ(1187,320,18,B)
+ zone(1064,486,'影音区','4.99 × 5.13');l(1056,654,'↓  幕布与镜面',18);wall(800,690,1283,690);windowLine(800,702,1283,702)
+}
+if(f==5){
+ rect(5,5,840,535,'#f4f1e9');s+='<path d="M210 14H833V530H270Q155 310 210 14Z" stroke="'+C+'" stroke-width="6" fill="url(#oak)"/>';stair(455,15,830,160);l(90,268,'下方挑空',18);l(258,357,'栏杆');rug(288,380,171,132,20);rect(275,463,170,57,C,J,4);for(let i=0;i<42;i++){let x=281+i*3.75;rect(x,459,3.7,21,W,J,0,.4);if(![2,6].includes(i%7))rect(x+2,467,2.5,13,C)}l(360,500,'立式钢琴',15);rect(325,410,72,32,B,J,7);l(361,426,'琴凳');circ(618,353,130,'#e3d4bc',J);circ(618,353,122,'#eee1cb',W);lounge(552,298,'#b57458');lounge(647,247,'#538376');mobile(626,369,681,333);rotate(786,376,-90,()=>couch(-95,-37,190,74,2));l(785,374,'沙发');tree(785,224,34);l(620,441,'休闲区',16)
+}
+
+function band(vertical,end,offset,points){
+ let base=end?(vertical?w:h):0,sign=end?1:-1,pos=base+sign*offset
+ let xy=(v,p)=>vertical?[p,v]:[v,p],ink='#805436'
+ line([...xy(points[0],pos),...xy(points.at(-1),pos)],ink,1)
+ points.forEach((v,i)=>{
+ line([...xy(v,base+sign*8),...xy(v,pos+sign*6)],'#aa9277',.75)
+ line([...xy(v-4,pos+4),...xy(v+4,pos-4)],ink,1.7)
+ if(!i)return
+ let d=v-points[i-1],mid=v-d/2
+ let [x,y]=xy(mid,pos+sign*(f==1&&offset==54?-9:d<30?(f==1?10:24):11))
+ s+='<text transform="translate('+x+' '+y+') rotate('+(vertical?-90:0)+')" font-family="Arial" text-anchor="middle" dominant-baseline="central" font-size="'+(d<30?13:16)+'" fill="'+ink+'" stroke="#f3f1e9" stroke-width="4" paint-order="stroke">'+Math.round(d*10)+'</text>'
+ })
+}
+s+='<g class="dims">'
+if(f!=5){
+ let A=203.5,D=373
+ let top=f==1?[0,419,598,725,w]:f==2?[0,374,573,725,w]:f==3?[0,565,725,w]:[0,792,930,w]
+ let right=f==1?[0,194,221,382,h]:f<4?[0,A-9.5,A,D,D+9,h]:[0,194,h]
+ band(false,false,43,top);band(false,false,84,[0,w]);band(true,true,f==1?24:42,right);band(true,true,f==1?54:91,[0,h])
+ band(false,true,43,f==1?[0,591,725,w]:f==4?[0,792,w]:[0,722.5,w])
+ if(f!=1)band(true,false,45,f==4?[0,265,315,h]:[0,279.5,289.5,h])
+ else band(true,false,45,[0,448])
+ if(f==2||f==3)band(false,true,83,f==2?[0,585,715,w]:[0,585,670,w])
+}
+s+='</g>'
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f==1?-142:f==5?-17:-90} ${f==5?-17:-110} ${w+(f==1?207.5:f==5?34:206)} ${h+(f==5?34:f==1?200.5:218)}"><defs><pattern id="parquet" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="120" height="120" fill="#efdfcd"/><path d="M-60 -60h60v12h-60ZM0 -60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M60 -60h60v12h-60ZM120 -60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M180 -60h60v12h-60ZM240 -60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-72 -48h60v12h-60ZM-12 -48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M48 -48h60v12h-60ZM108 -48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M168 -48h60v12h-60ZM228 -48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-84 -36h60v12h-60ZM-24 -36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M36 -36h60v12h-60ZM96 -36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M156 -36h60v12h-60ZM216 -36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-96 -24h60v12h-60ZM-36 -24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M24 -24h60v12h-60ZM84 -24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M144 -24h60v12h-60ZM204 -24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-108 -12h60v12h-60ZM-48 -12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M12 -12h60v12h-60ZM72 -12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M132 -12h60v12h-60ZM192 -12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-120 0h60v12h-60ZM-60 0h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M0 0h60v12h-60ZM60 0h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M120 0h60v12h-60ZM180 0h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-132 12h60v12h-60ZM-72 12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-12 12h60v12h-60ZM48 12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M108 12h60v12h-60ZM168 12h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-144 24h60v12h-60ZM-84 24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-24 24h60v12h-60ZM36 24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M96 24h60v12h-60ZM156 24h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-156 36h60v12h-60ZM-96 36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-36 36h60v12h-60ZM24 36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M84 36h60v12h-60ZM144 36h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-168 48h60v12h-60ZM-108 48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-48 48h60v12h-60ZM12 48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M72 48h60v12h-60ZM132 48h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-180 60h60v12h-60ZM-120 60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-60 60h60v12h-60ZM0 60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M60 60h60v12h-60ZM120 60h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-192 72h60v12h-60ZM-132 72h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-72 72h60v12h-60ZM-12 72h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M48 72h60v12h-60ZM108 72h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-204 84h60v12h-60ZM-144 84h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-84 84h60v12h-60ZM-24 84h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M36 84h60v12h-60ZM96 84h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-216 96h60v12h-60ZM-156 96h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-96 96h60v12h-60ZM-36 96h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M24 96h60v12h-60ZM84 96h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-228 108h60v12h-60ZM-168 108h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M-108 108h60v12h-60ZM-48 108h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/><path d="M12 108h60v12h-60ZM72 108h12v60h-12Z" fill="none" stroke="#dfc9b4" stroke-width=".6"/></pattern><pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#f5f0e6" stroke="#e8e1d4"/></pattern><pattern id="weave" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 18L18 0L36 18L18 36Z" stroke="#f9eedb" fill="none"/></pattern><pattern id="oak" width="49" height="49" patternUnits="userSpaceOnUse"><rect width="49" height="49" fill="#e6ccb0"/><path d="M0 0L24 24L49 0M0 24L24 49L49 24" stroke="#cda987" fill="none"/></pattern></defs>${s}<g class="labels">${tags}</g></svg>`
+}
+
+const el=id=>document.getElementById(id),names=['','一楼','二楼','三楼','负一楼','钢琴夹层'],hashes=['','B3','2F','3F','base','loft'],titles=['','客餐厅与阅读区','客卧与卧室','套房与阳光房','茶室与影音区','钢琴与休闲区'],sizes=['','10.85 × 6.97 m','10.865 × 6.795 m','10.865 × 6.795 m','12.91 × 7.12 m','局部示意'],topics=['','客卫 · 拱窗与平开门','窗边书桌与双开暗藏门','阳光房与衣帽间','天井与家庭影院','沿栏杆布置钢琴','客卫 · 横置台盆与内开门'],notes=['','白框玻璃门右侧设把手，向内推开后沿上墙收住。花洒正对入口，蹲厕靠下墙。壁龛嵌入隔墙，过厅净宽 1.17 米。客厅侧拱龛采用水纹玻璃、菱形吊灯与绿釉花瓶。厨房台面接至包柱，四扇门沿白色横轨右收。','主卧曲线桌移至窗边，原书桌处改放玻璃斗柜，组合柜靠床对面墙。楼梯进深 1940，衣帽间进深 2975。主卫净宽 3640，净深 1695。上墙厚 95，下墙厚 90，与三楼一致。主卧双开门与墙面齐平。客卫左上是坐厕，右下为洗手台，左下两面玻璃门沿轨道收拢。衣帽间梳妆台靠窗，两侧嵌入收纳，全身镜贴下墙。','楼梯进深 1940，衣帽间进深 2975。主卫净宽 3640，净深 1695。上墙厚 95，下墙厚 90。窗在淋浴区内，台盆贴齐玻璃。卧室与阳光房之间为实墙。楼梯厅设花台和壁灯，衣帽间沿用二楼布局，梳妆台靠窗，拱形展示柜配磨砂玻璃。淋浴区用固定侧玻璃和三联移门围合。','小沙发沿天井侧摆放。影音区沙发朝图下方的整墙幕布，右侧柱旁设竖纹玻璃设备柜，左边两把椅子收进桌下。','琴凳与钢琴对齐，休闲椅围绕圆毯和茶几，右侧保留沙发。','洗手台 64 × 42 厘米，书桌侧为拱形水纹玻璃。白框玻璃门向内开，湿区净空约 140 × 90 厘米，右后角包柱占 36 × 13 厘米。左侧蹲厕 66 × 45 厘米。'],sets=["", "11 A9 20 A6 A13 A7 A8 12 A10 13 10 A11 A15 A12 A14 14 26 15 16 A17 A16 A1 A2 A3 A4 A5", "21 B4 B13 B14 B16 B9 B5 B15 B6 24 25 B7 28 B8 B11 B1 B2 B3 B12 27 29 22", "31 C4 C5 33 C11 C6 C7 35 37 38 32 C2 C3 C1 C9 34 36 C8 C10", "D1 03 01 D6 D7 D2 04 02 D3 D4 D5 05", "M1 E1 M2 E2 E3", "17 18 19 A18 11 A9 20 A6 A13 A7 A8 12 A10 13 10 A11 A15 A12 A14 A16 A1 A2 A3 A4 A5"],captions={"01": "茶室与台球区", "02": "影音沙发", "03": "天井休闲角", "04": "玻璃长柜", "05": "柱边设备柜", "M1": "钢琴与栏杆", "M2": "夹层休闲区", "10": "后院窗与水槽", "11": "客厅全景", "12": "餐厅与水吧", "13": "厨房与岛台", "14": "白框拱门", "15": "盥洗台与壁龛", "16": "蹲厕与淋浴", "17": "水纹玻璃隔断", "18": "横向洗手台", "19": "湿区俯视", "20": "白柱与圆弧角", "21": "主卧全景", "22": "客卫盥洗台", "24": "窗下梳妆台", "25": "贴墙全身镜", "26": "客卫内开门", "27": "玻璃门闭合", "28": "主卫淋浴间", "29": "转角玻璃门收拢", "31": "套房全景", "32": "阳光房全景", "33": "衣帽间入口", "34": "暖白卫浴", "35": "贴墙全身镜", "36": "淋浴门开启", "A1": "前院花园与入户", "A2": "花圃弧座与火塘", "A3": "树荫与摇椅", "A4": "后院菜畦", "A5": "园艺洗涤台", "A6": "入户门与客厅", "A7": "阅读角与按摩椅", "A8": "高低柜与包柱书桌", "A9": "客厅与壁炉", "A10": "餐边水吧", "A11": "厨房内景", "A12": "过厅与厨房入口", "B1": "客卧全景", "B2": "客卧衣柜与床侧", "B3": "过厅饮水台", "B4": "主卧床头", "B5": "玻璃斗柜", "B6": "衣帽间全景", "B7": "主卫双台盆", "B8": "主卫淋浴门收拢", "B9": "主卧与休闲角", "C1": "楼梯厅花台", "C2": "阳光房洗烘台", "C3": "阳光房休闲角", "C4": "套房床头", "C5": "窗边单椅", "C6": "衣帽间全景", "C7": "窗边梳妆台", "C8": "卫浴收纳区", "D1": "茶桌与展示柜", "D2": "台球区与夹层", "D3": "影音沙发", "D4": "观影视角", "D5": "双人小吧台", "E1": "钢琴正面", "E2": "休闲沙发与圆毯", "E3": "夹层俯瞰茶室", "B10": "客卫俯视", "B11": "主卫坐厕与窗", "B12": "二楼楼梯厅", "A13": "入户与庭院", "A14": "楼梯起步", "A15": "餐桌与水吧", "C9": "三楼楼梯口", "C10": "卫浴与坐厕", "D6": "柱间收纳柜", "37": "居中对开玻璃门", "38": "向两边折收", "A16": "入户平檐与鞋柜", "D7": "负一楼入户鞋柜", "B13": "窗边曲线书桌", "B14": "床对面组合柜", "B15": "二楼双扇口袋门", "B16": "旧书桌位与斗柜", "C11": "三楼双扇口袋门", "A17": "客厅水纹玻璃拱龛", "A18": "方案二拱龛"}
+let floor=1,variant=0,mode=0,ids,index,z=1,dx=0,dy=0,drag
+function change(i,b=0){floor=i;variant=b;history.replaceState(null,'','#'+(b?'B3-2':hashes[i]));draw()}
+function draw(){
+let k=variant?6:floor;ids=sets[k].split(' ')
+el('floors').innerHTML=names.map((n,i)=>i?'<button class="'+(i==floor?'on':'')+'" onclick="change('+i+')">'+n+'</button>':'').join('')
+el('modes').innerHTML=['家具布置','原俯视图','渲染图'].map((n,i)=>'<button class="'+(mode==i?'on':'')+'" onclick="mode='+i+';draw()">'+n+'</button>').join('')
+el('legacy').href='Maison45-legacy.html#'+hashes[floor];el('switch').hidden=floor!=1;[...el('switch').children].forEach((e,i)=>e.className=i==variant?'on':'')
+el('title').textContent=names[floor]+'　'+titles[floor];el('size').textContent=sizes[floor];el('topic').textContent=topics[k];el('note').textContent=notes[k]
+let svg=main(floor,variant);el('detail').hidden=floor!=1;el('detail').innerHTML=floor==1?svg.replace(/viewBox="[^"]+"/,'viewBox="384 115 218 201" preserveAspectRatio="xMidYMid meet"').replace(/id="(grid|oak|weave|parquet)"/g,'id="detail$1"').replace(/url\(#/g,'url(#detail'):''
+el('stage').hidden=el('zoom').hidden=mode==2;el('legend').hidden=mode!=0
+el('paper').innerHTML=mode?'<img draggable="false" src="top'+['','L1','L2','L3','cinema','B1','L1B'][k]+'.webp?v=45right24">':svg
+let cards=ids.map((n,i)=>'<figure onclick="show('+i+')"><img loading="lazy" src="Whole/'+n+'.webp?v=45right24" alt="'+captions[n]+'"><figcaption>'+captions[n]+'</figcaption></figure>')
+el('gallery').hidden=mode!=2;el('gallery').innerHTML=mode==2?cards.join(''):'';el('thumbs').innerHTML=mode==2?'':cards.slice(0,3).join('');reset()
+}
+function show(i){index=(i+ids.length)%ids.length;let n=ids[index];el('photo').src='Whole/'+n+'.webp?v=45right24';el('caption').textContent=(index+1)+' / '+ids.length+'　'+captions[n];if(!el('light').open)el('light').showModal()}
+document.onkeydown=e=>{if(el('light').open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key=='ArrowLeft'?-1:1))}
+function reset(){z=1;dx=dy=0;scaleBy(1)}
+function scaleBy(n){z=Math.max(1,Math.min(5,z*n));let a=el('stage');dx=Math.max(-a.clientWidth*(z-1)/2,Math.min(a.clientWidth*(z-1)/2,dx));dy=Math.max(-a.clientHeight*(z-1)/2,Math.min(a.clientHeight*(z-1)/2,dy));el('paper').style.transform='translate('+dx+'px,'+dy+'px) scale('+z+')';el('pct').textContent=Math.round(z*100)+'%'}
+el('stage').onpointerdown=e=>{drag=[e.clientX-dx,e.clientY-dy];e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault()}
+el('stage').onpointermove=e=>{if(drag){dx=e.clientX-drag[0];dy=e.clientY-drag[1];scaleBy(1)}}
+el('stage').onlostpointercapture=()=>drag=null
+function route(){let h=location.hash.slice(1);mode=h=='film'?2:0;change(({floor1:1,floor2:2,floor3:3,floor4:4,floor5:5})[h]||Math.max(1,hashes.indexOf(h)),h=='B3-2'?1:0)}
+onhashchange=route;route()
+</script></html>
