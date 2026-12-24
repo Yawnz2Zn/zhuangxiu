@@ -59,7 +59,7 @@ $('chapter').onchange=()=>{$('movie').currentTime=+$('chapter').value;$('movie')
 $('movie').ontimeupdate=()=>{if(document.activeElement!==$('chapter'))$('chapter').selectedIndex=chapters.findLastIndex(a=>a[2]<=$('movie').currentTime)};
 window.updateNear=()=>{
  $('near').replaceChildren();
- scene.links.forEach(l=>{const b=document.createElement('button');b.textContent=l.label;b.onclick=()=>{stop();show(l.target)};$('near').append(b)});
+ scene.links.forEach(l=>{const b=document.createElement('button');b.textContent=l.label;b.onclick=()=>navigate(l.target);$('near').append(b)});
  $('near').scrollLeft=0
 };updateNear();
 let touch;
@@ -71,6 +71,6 @@ view.addEventListener('pointerup',e=>{
  const t=touch;touch=null;
  if(!t||!ready||epoch!==t[2]||performance.now()-t[3]>500||e.target.closest('.pin'))return;
  const [pitch,yaw]=v.mouseEventToCoords(e);
- const candidates=scene.links.map(l=>[Math.hypot(((yaw-l.yaw+540)%360)-180,(pitch-l.pitch)*.77),l]).sort((a,b)=>a[0]-b[0]);
- if(candidates[0]?.[0]<23)setTimeout(()=>{if(epoch===t[2])show(candidates[0][1].target)},40)
+ const target=destination(scene.id,yaw,pitch);
+ if(target!=null)setTimeout(()=>{if(epoch===t[2])navigate(target)},40)
 },true);

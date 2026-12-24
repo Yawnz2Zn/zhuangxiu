@@ -33,7 +33,12 @@ dialog::backdrop{background:#17140dcc}
 #areas{padding-top:5px}#areas button{background:#eee7d8;color:#27463a}
 [hidden]{display:none!important}
 @media(max-width:520px){dialog{padding:6px}.bar button,.bar select,footer button{font-size:12px;padding:11px 5px}#near{bottom:calc(69px + env(safe-area-inset-bottom))}}
-#note:not(:empty){pointer-events:auto;cursor:pointer;white-space:nowrap}body{background-size:cover;background-position:center}</style>
+#note:not(:empty){pointer-events:auto;cursor:pointer;white-space:nowrap}body{background-size:cover;background-position:center}#stairs{width:min(320px,90vw);height:auto;background:#fff8ec;color:#433423;padding:18px;text-align:center;border:0;border-radius:20px}
+#stairs button{display:block;width:100%;margin:8px 0;background:#ede2d1;color:#372919}
+#stairs button:last-child{background:none;margin:0}
+#stairs::backdrop{background:#23190f66}
+#view .pin{white-space:nowrap;font-size:13px;padding:7px 10px;background:#372b20b8;border-radius:22px;color:white;cursor:pointer}
+</style>
 <div id="view"></div><header><span id="title">我们的家</span></header>
 <div id="note" role="status"></div>
 <section id="menu" hidden><select id="floor" aria-label="楼层"></select><div id="rooms"></div></section>
@@ -41,4 +46,9 @@ dialog::backdrop{background:#17140dcc}
 <div id="atlas"><div id="paper"><img id="mapimg" alt="点击房间进入实景"></div></div><div id="areas"></div>
 <video id="movie" controls playsinline preload="none" src="preview.mp4" hidden></video><select id="chapter" aria-label="视频章节" hidden></select></dialog>
 <div id="near"></div><footer><button id="mapbtn">户型</button><button id="film">视频</button><button id="nav">楼层</button><button id="light">8K</button><button id="next">下一站</button><button id="auto">自动</button><button id="gyro">感应</button><button id="full">全屏</button></footer>
-<script src="vendor/pannellum.js?v=mobile2"></script><script src="scenes.js?v=3"></script><script src="tour.js?v=3"></script><script src="guide.js"></script></html>
+<dialog id="stairs" aria-label="钢琴夹层楼梯间"><strong>钢琴夹层 · 楼梯间</strong>
+<button data-go="18">↑ 上一楼 · 楼梯与饮水台</button>
+<button data-go="38">↓ 下负一楼 · 茶室与台球区</button>
+<button data-go="42">↓ 下负一楼 · 影音室</button>
+<button>留在夹层</button></dialog>
+<script src="vendor/pannellum.js?v=mobile2"></script><script src="scenes.js?v=3"></script><script src="routes.js?v=4"></script><script src="tour.js?v=4"></script><script src="guide.js?v=4"></script></html>
