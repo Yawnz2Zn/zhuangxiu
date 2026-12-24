@@ -1,6 +1,6 @@
-const shell='home45-shell-v6',media='home45-4k-day40-v1';
+const shell='home45-shell-v7',media='home45-4k-day40-v1';
 const base=new URL('./',self.location.href);
-const core=['index.html','vendor/pannellum.js?v=mobile2','vendor/pannellum.css','scenes.js?v=3','routes.js?v=4','tour.js?v=6','guide.js?v=6'];
+const core=['index.html','vendor/pannellum.js?v=7','vendor/pannellum.css','scenes.js?v=3','routes.js?v=4','tour.js?v=7','guide.js?v=6'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(shell);
  await store.addAll(core.map(name=>new Request(new URL(name,base),{cache:'reload'})));
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function serve(req,path){
- if(!path||path==='index.html'||path==='start.html'){
+ if(!path||path==='index.html'||path==='start.html'||path==='home.html'){
   const stored=await (await caches.open(shell)).match(new URL('index.html',base));
   if(stored&&!new URL(req.url).searchParams.has('refresh'))return stored;
   return fetch(req).catch(()=>stored);
@@ -30,6 +30,6 @@ self.addEventListener('fetch',e=>{
  const req=e.request;
  if(req.method!=='GET'||!req.url.startsWith(base.href))return;
  const path=new URL(req.url).pathname.slice(base.pathname.length);
- if(path===''||path==='index.html'||path==='start.html'||core.includes(path+new URL(req.url).search)||/^(panos\/|plans\/|tour-open\.mp4$)/.test(path))
+ if(path===''||path==='index.html'||path==='start.html'||path==='home.html'||core.includes(path+new URL(req.url).search)||/^(panos\/|plans\/|tour-open\.mp4$)/.test(path))
   e.respondWith(serve(req,path).catch(()=>fetch(req)));
 });

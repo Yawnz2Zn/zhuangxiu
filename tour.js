@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), scenes=tour.scenes;
 let v,scene,ready=false,play=false,timer,epoch=0,quality=location.protocol==='file:'?2:0,script;
-let deadline,objectURL,upgrade=0;
+let deadline,objectURL,upgrade=0,gyroOn=false,gyroAllowed=false;
 function release(){
  clearTimeout(deadline);
  if(objectURL)URL.revokeObjectURL(objectURL);
@@ -154,11 +154,11 @@ function show(id,keep=false){
  if($('stairs').open)$('stairs').close();
  ++upgrade;
  const token=++epoch,s=scenes[id],pose=keep&&ready?{yaw:v.getYaw(),pitch:v.getPitch(),hfov:v.getHfov()}:{yaw:arrivalYaw(id,scene?.id),pitch:-6,hfov:matchMedia('(orientation:portrait)').matches?73:97};
- release();ready=false;clearTimeout(timer);if(v){v.destroy();v=null}
+ release();ready=false;clearTimeout(timer);if(v){v.stopOrientation();v.destroy();v=null}
  scene=s;window.updateNear?.();$('menu').hidden=true;$('floor').value=s.floor;
  $('title').textContent=s.floor+' · '+s.title;
  $('light').textContent=['流畅','4K','8K'][quality];$('light').title='切换清晰度';
- $('gyro').classList.remove('on');$('note').onclick=null;$('note').textContent='正在载入…';
+ $('note').onclick=null;$('note').textContent='正在载入…';
  if(quality>0)document.body.style.backgroundImage='url(panos/'+id+'s.jpg)';
  const key=id+['s','m',''][quality];
  
@@ -166,11 +166,11 @@ function show(id,keep=false){
  if(token!==epoch||ready)return;
  ++epoch;release();
  if(quality>0 && location.protocol!=='file:'){
-  stop();if(v){v.destroy();v=null}
+  stop();if(v){v.stopOrientation();v.destroy();v=null}
   $('note').textContent='高清未能显示，点此用流畅模式打开';
   $('note').onclick=()=>{quality=0;show(id)};return
  }
- stop();if(v){v.destroy();v=null}
+ stop();if(v){v.stopOrientation();v.destroy();v=null}
  $('note').textContent='全景未载入，点此重试';
  $('note').onclick=()=>show(id);
  }
@@ -179,7 +179,7 @@ function show(id,keep=false){
  try{
  deadline=setTimeout(failed,20000);
  v=pannellum.viewer('view',{type:'equirectangular',panorama:src,autoLoad:true,showControls:false,...pose});
- v.on('load',()=>{if(token!==epoch)return;release();ready=true;$('note').textContent='';spin();warm()});
+ v.on('load',()=>{if(token!==epoch)return;release();ready=true;$('note').textContent='';resumeGyro();spin();warm()});
  v.on('error',failed)
  }catch(e){console.error(e);failed()}
  }
@@ -213,14 +213,31 @@ $('light').onclick=async()=>{
 $('auto').onclick=()=>{if(play)return stop();play=true;$('menu').hidden=true;$('auto').textContent='暂停';spin()};
 $('view').addEventListener('pointerdown',()=>{stop();$('menu').hidden=true});
 $('gyro').hidden=!window.DeviceOrientationEvent||!matchMedia('(pointer:coarse)').matches;
+function resumeGyro(){
+ if(gyroOn&&ready&&v&&!v.isOrientationActive())v.startOrientation(gyroAllowed)
+}
+function setGyro(on){
+ gyroOn=on;
+ $('gyro').classList.toggle('on',on);
+ $('gyro').setAttribute('aria-pressed',String(on));
+ if(on)resumeGyro();else v?.stopOrientation()
+}
 $('gyro').onclick=async()=>{
- if(!ready)return;stop();
+ stop();
+ if(gyroOn){setGyro(false);return}
  try{
- if(v.isOrientationActive()){v.stopOrientation();$('gyro').classList.remove('on');return}
- if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error();
- v.startOrientation();$('gyro').classList.add('on');
- }catch{$('note').textContent='请允许方向感应或用手指拖动';setTimeout(()=>$('note').textContent='',3000)}
+  if(!gyroAllowed&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error();
+  gyroAllowed=true;setGyro(true)
+ }catch{
+  setGyro(false);
+  $('note').textContent='请允许方向感应或用手指拖动';
+  const token=epoch;setTimeout(()=>{if(epoch===token&&ready)$('note').textContent=''},3000)
+ }
 };
+for(const type of ['pointerup','pointercancel','touchend','touchcancel']){
+ $('view').addEventListener(type,()=>{const id=epoch;setTimeout(()=>{if(id===epoch)resumeGyro()},100)},true)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeGyro()});
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('note').textContent='当前浏览器不支持全屏'}};
 window.addEventListener('resize',()=>v?.resize());
